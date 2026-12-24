@@ -1,0 +1,939 @@
+{
+  "summary": {
+    "count": 500000,
+    "renderer": "svg",
+    "trial": 3,
+    "frames": 3,
+    "ms": 5001.73,
+    "fps": 0.6,
+    "p50": 609.61,
+    "p95": 2205.19,
+    "p99": 2205.19,
+    "low1": null,
+    "cpu": 106.56,
+    "rendererCPU": 106.36,
+    "gpuCPU": 0.2,
+    "mainCPU": 5,
+    "scriptMs": 316.37,
+    "mainBusy": 6.91,
+    "heapMiB": 196.06,
+    "rssMiB": 1337.4,
+    "gc": 146,
+    "longTasks": 2
+  },
+  "a": {
+    "time": 821487.354724,
+    "processInfo": [
+      {
+        "type": "browser",
+        "id": 2924,
+        "cpuTime": 6.77
+      },
+      {
+        "type": "renderer",
+        "id": 5191,
+        "cpuTime": 0.01
+      },
+      {
+        "type": "renderer",
+        "id": 5199,
+        "cpuTime": 2.51
+      },
+      {
+        "type": "renderer",
+        "id": 5189,
+        "cpuTime": 0.06
+      },
+      {
+        "type": "GPU",
+        "id": 2960,
+        "cpuTime": 208.54
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 2961,
+        "cpuTime": 0.33
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 2965,
+        "cpuTime": 0.13
+      },
+      {
+        "type": "tracing.mojom.TracingService",
+        "id": 3151,
+        "cpuTime": 2.57
+      }
+    ],
+    "rssKiB": 1241540
+  },
+  "b": {
+    "time": 826489.086906,
+    "processInfo": [
+      {
+        "type": "browser",
+        "id": 2924,
+        "cpuTime": 6.77
+      },
+      {
+        "type": "renderer",
+        "id": 5191,
+        "cpuTime": 0.01
+      },
+      {
+        "type": "renderer",
+        "id": 5199,
+        "cpuTime": 7.83
+      },
+      {
+        "type": "renderer",
+        "id": 5189,
+        "cpuTime": 0.06
+      },
+      {
+        "type": "GPU",
+        "id": 2960,
+        "cpuTime": 208.55
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 2961,
+        "cpuTime": 0.33
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 2965,
+        "cpuTime": 0.13
+      },
+      {
+        "type": "tracing.mojom.TracingService",
+        "id": 3151,
+        "cpuTime": 2.57
+      }
+    ],
+    "rssKiB": 1369496
+  },
+  "m0": {
+    "Timestamp": 821.486336,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 2,
+    "Frames": 2,
+    "JSEventListeners": 24,
+    "LayoutObjects": 163,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 178,
+    "Resources": 0,
+    "ContextLifecycleStateObservers": 6,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 2,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 3,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 0,
+    "DevToolsCommandDuration": 0.000014,
+    "ScriptDuration": 0,
+    "V8CompileDuration": 0,
+    "TaskDuration": 0.000152,
+    "TaskOtherDuration": 0.000138,
+    "ThreadTime": 0.00054,
+    "ProcessTime": 2.51,
+    "JSHeapUsedSize": 134396768,
+    "JSHeapTotalSize": 137248768,
+    "FirstMeaningfulPaint": 819.434717,
+    "DomContentLoaded": 819.258721,
+    "NavigationStart": 819.19825
+  },
+  "m1": {
+    "Timestamp": 826.489474,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 2,
+    "Frames": 2,
+    "JSEventListeners": 24,
+    "LayoutObjects": 163,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 178,
+    "Resources": 0,
+    "ContextLifecycleStateObservers": 6,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 2,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 3,
+    "LayoutCount": 2,
+    "RecalcStyleCount": 2,
+    "LayoutDuration": 0.025636,
+    "RecalcStyleDuration": 0.000716,
+    "DevToolsCommandDuration": 0.000139,
+    "ScriptDuration": 0.316373,
+    "V8CompileDuration": 0,
+    "TaskDuration": 0.345741,
+    "TaskOtherDuration": 0.002877,
+    "ThreadTime": 0.250743,
+    "ProcessTime": 7.83,
+    "JSHeapUsedSize": 205580400,
+    "JSHeapTotalSize": 208027648,
+    "FirstMeaningfulPaint": 819.434717,
+    "DomContentLoaded": 819.258721,
+    "NavigationStart": 819.19825
+  },
+  "frameTimesMs": [
+    822652.671,
+    823262.281,
+    825467.475
+  ],
+  "gc": [
+    [
+      822651.32,
+      2.016,
+      "MinorGC"
+    ],
+    [
+      822654.143,
+      0.64,
+      "MinorGC"
+    ],
+    [
+      822655.65,
+      2.902,
+      "MinorGC"
+    ],
+    [
+      822659.59,
+      0.559,
+      "MinorGC"
+    ],
+    [
+      822661.014,
+      0.565,
+      "MinorGC"
+    ],
+    [
+      822662.419,
+      0.709,
+      "MinorGC"
+    ],
+    [
+      822663.999,
+      0.507,
+      "MinorGC"
+    ],
+    [
+      822665.38,
+      0.45,
+      "MinorGC"
+    ],
+    [
+      822666.685,
+      0.434,
+      "MinorGC"
+    ],
+    [
+      822669.768,
+      0.685,
+      "MinorGC"
+    ],
+    [
+      822671.301,
+      0.426,
+      "MinorGC"
+    ],
+    [
+      822672.791,
+      0.593,
+      "MinorGC"
+    ],
+    [
+      822674.256,
+      0.5,
+      "MinorGC"
+    ],
+    [
+      822675.609,
+      0.503,
+      "MinorGC"
+    ],
+    [
+      822676.97,
+      0.461,
+      "MinorGC"
+    ],
+    [
+      822678.244,
+      0.441,
+      "MinorGC"
+    ],
+    [
+      822679.531,
+      0.508,
+      "MinorGC"
+    ],
+    [
+      822680.847,
+      0.527,
+      "MinorGC"
+    ],
+    [
+      822682.165,
+      0.483,
+      "MinorGC"
+    ],
+    [
+      822683.472,
+      0.504,
+      "MinorGC"
+    ],
+    [
+      822684.887,
+      0.607,
+      "MinorGC"
+    ],
+    [
+      822686.298,
+      0.701,
+      "MinorGC"
+    ],
+    [
+      822687.91,
+      0.606,
+      "MinorGC"
+    ],
+    [
+      822689.373,
+      0.56,
+      "MinorGC"
+    ],
+    [
+      822690.771,
+      0.546,
+      "MinorGC"
+    ],
+    [
+      822692.233,
+      0.589,
+      "MinorGC"
+    ],
+    [
+      822693.669,
+      0.527,
+      "MinorGC"
+    ],
+    [
+      822695.017,
+      0.537,
+      "MinorGC"
+    ],
+    [
+      822696.425,
+      0.585,
+      "MinorGC"
+    ],
+    [
+      822698.009,
+      0.608,
+      "MinorGC"
+    ],
+    [
+      822699.463,
+      0.699,
+      "MinorGC"
+    ],
+    [
+      822701.089,
+      0.571,
+      "MinorGC"
+    ],
+    [
+      822702.589,
+      0.638,
+      "MinorGC"
+    ],
+    [
+      822704.116,
+      0.59,
+      "MinorGC"
+    ],
+    [
+      822705.587,
+      0.537,
+      "MinorGC"
+    ],
+    [
+      822706.951,
+      0.557,
+      "MinorGC"
+    ],
+    [
+      822708.42,
+      0.602,
+      "MinorGC"
+    ],
+    [
+      822709.979,
+      0.567,
+      "MinorGC"
+    ],
+    [
+      822711.382,
+      0.683,
+      "MinorGC"
+    ],
+    [
+      822713.071,
+      0.573,
+      "MinorGC"
+    ],
+    [
+      822714.491,
+      0.529,
+      "MinorGC"
+    ],
+    [
+      822715.859,
+      0.614,
+      "MinorGC"
+    ],
+    [
+      822717.458,
+      0.602,
+      "MinorGC"
+    ],
+    [
+      822718.899,
+      0.569,
+      "MinorGC"
+    ],
+    [
+      822720.279,
+      0.801,
+      "MinorGC"
+    ],
+    [
+      822721.919,
+      0.658,
+      "MinorGC"
+    ],
+    [
+      822723.499,
+      0.801,
+      "MinorGC"
+    ],
+    [
+      822725.087,
+      0.61,
+      "MinorGC"
+    ],
+    [
+      822726.546,
+      0.621,
+      "MinorGC"
+    ],
+    [
+      822728.067,
+      0.613,
+      "MinorGC"
+    ],
+    [
+      822729.615,
+      0.622,
+      "MinorGC"
+    ],
+    [
+      822731.103,
+      0.595,
+      "MinorGC"
+    ],
+    [
+      822732.703,
+      0.596,
+      "MinorGC"
+    ],
+    [
+      822734.297,
+      0.728,
+      "MinorGC"
+    ],
+    [
+      822735.923,
+      0.658,
+      "MinorGC"
+    ],
+    [
+      822737.556,
+      0.686,
+      "MinorGC"
+    ],
+    [
+      822739.094,
+      0.54,
+      "MinorGC"
+    ],
+    [
+      822740.567,
+      0.6,
+      "MinorGC"
+    ],
+    [
+      822742.01,
+      0.692,
+      "MinorGC"
+    ],
+    [
+      822743.68,
+      0.592,
+      "MinorGC"
+    ],
+    [
+      822745.158,
+      0.55,
+      "MinorGC"
+    ],
+    [
+      822746.661,
+      0.618,
+      "MinorGC"
+    ],
+    [
+      822748.197,
+      0.622,
+      "MinorGC"
+    ],
+    [
+      822749.74,
+      0.576,
+      "MinorGC"
+    ],
+    [
+      822751.295,
+      0.608,
+      "MinorGC"
+    ],
+    [
+      822752.778,
+      0.609,
+      "MinorGC"
+    ],
+    [
+      822754.236,
+      0.56,
+      "MinorGC"
+    ],
+    [
+      822755.739,
+      0.607,
+      "MinorGC"
+    ],
+    [
+      822757.271,
+      0.585,
+      "MinorGC"
+    ],
+    [
+      822758.82,
+      0.577,
+      "MinorGC"
+    ],
+    [
+      822760.303,
+      0.586,
+      "MinorGC"
+    ],
+    [
+      822761.785,
+      0.566,
+      "MinorGC"
+    ],
+    [
+      822763.252,
+      0.567,
+      "MinorGC"
+    ],
+    [
+      825466.082,
+      1.619,
+      "MinorGC"
+    ],
+    [
+      825468.589,
+      0.754,
+      "MinorGC"
+    ],
+    [
+      825470.198,
+      0.552,
+      "MinorGC"
+    ],
+    [
+      825471.609,
+      0.582,
+      "MinorGC"
+    ],
+    [
+      825473.081,
+      0.532,
+      "MinorGC"
+    ],
+    [
+      825474.47,
+      0.493,
+      "MinorGC"
+    ],
+    [
+      825475.824,
+      0.552,
+      "MinorGC"
+    ],
+    [
+      825477.248,
+      0.497,
+      "MinorGC"
+    ],
+    [
+      825478.586,
+      0.491,
+      "MinorGC"
+    ],
+    [
+      825479.923,
+      0.517,
+      "MinorGC"
+    ],
+    [
+      825481.3,
+      0.514,
+      "MinorGC"
+    ],
+    [
+      825482.651,
+      0.564,
+      "MinorGC"
+    ],
+    [
+      825484.534,
+      0.646,
+      "MinorGC"
+    ],
+    [
+      825485.964,
+      0.445,
+      "MinorGC"
+    ],
+    [
+      825487.348,
+      0.451,
+      "MinorGC"
+    ],
+    [
+      825488.674,
+      0.478,
+      "MinorGC"
+    ],
+    [
+      825489.998,
+      0.486,
+      "MinorGC"
+    ],
+    [
+      825491.283,
+      0.471,
+      "MinorGC"
+    ],
+    [
+      825492.601,
+      0.534,
+      "MinorGC"
+    ],
+    [
+      825493.932,
+      0.497,
+      "MinorGC"
+    ],
+    [
+      825495.276,
+      0.619,
+      "MinorGC"
+    ],
+    [
+      825496.742,
+      0.603,
+      "MinorGC"
+    ],
+    [
+      825498.212,
+      0.639,
+      "MinorGC"
+    ],
+    [
+      825499.667,
+      0.609,
+      "MinorGC"
+    ],
+    [
+      825501.604,
+      0.633,
+      "MinorGC"
+    ],
+    [
+      825503.12,
+      0.626,
+      "MinorGC"
+    ],
+    [
+      825504.639,
+      0.548,
+      "MinorGC"
+    ],
+    [
+      825506.017,
+      0.524,
+      "MinorGC"
+    ],
+    [
+      825507.369,
+      0.98,
+      "MinorGC"
+    ],
+    [
+      825509.285,
+      0.599,
+      "MinorGC"
+    ],
+    [
+      825510.87,
+      0.643,
+      "MinorGC"
+    ],
+    [
+      825512.478,
+      0.682,
+      "MinorGC"
+    ],
+    [
+      825514.026,
+      0.537,
+      "MinorGC"
+    ],
+    [
+      825515.436,
+      0.874,
+      "MinorGC"
+    ],
+    [
+      825517.158,
+      0.544,
+      "MinorGC"
+    ],
+    [
+      825518.532,
+      0.537,
+      "MinorGC"
+    ],
+    [
+      825519.885,
+      0.806,
+      "MinorGC"
+    ],
+    [
+      825521.529,
+      0.924,
+      "MinorGC"
+    ],
+    [
+      825523.409,
+      0.59,
+      "MinorGC"
+    ],
+    [
+      825524.883,
+      0.562,
+      "MinorGC"
+    ],
+    [
+      825526.286,
+      0.582,
+      "MinorGC"
+    ],
+    [
+      825527.709,
+      0.891,
+      "MinorGC"
+    ],
+    [
+      825529.443,
+      0.563,
+      "MinorGC"
+    ],
+    [
+      825530.852,
+      0.595,
+      "MinorGC"
+    ],
+    [
+      825532.419,
+      0.67,
+      "MinorGC"
+    ],
+    [
+      825533.945,
+      0.957,
+      "MinorGC"
+    ],
+    [
+      825535.79,
+      0.628,
+      "MinorGC"
+    ],
+    [
+      825537.312,
+      0.637,
+      "MinorGC"
+    ],
+    [
+      825538.777,
+      0.571,
+      "MinorGC"
+    ],
+    [
+      825540.277,
+      1.034,
+      "MinorGC"
+    ],
+    [
+      825542.206,
+      0.741,
+      "MinorGC"
+    ],
+    [
+      825543.918,
+      0.793,
+      "MinorGC"
+    ],
+    [
+      825545.561,
+      0.696,
+      "MinorGC"
+    ],
+    [
+      825547.11,
+      0.961,
+      "MinorGC"
+    ],
+    [
+      825549.024,
+      0.633,
+      "MinorGC"
+    ],
+    [
+      825550.508,
+      0.546,
+      "MinorGC"
+    ],
+    [
+      825551.972,
+      0.616,
+      "MinorGC"
+    ],
+    [
+      825553.464,
+      0.977,
+      "MinorGC"
+    ],
+    [
+      825555.422,
+      0.556,
+      "MinorGC"
+    ],
+    [
+      825556.874,
+      0.546,
+      "MinorGC"
+    ],
+    [
+      825558.363,
+      0.551,
+      "MinorGC"
+    ],
+    [
+      825559.834,
+      0.707,
+      "MinorGC"
+    ],
+    [
+      825561.456,
+      0.549,
+      "MinorGC"
+    ],
+    [
+      825562.864,
+      0.606,
+      "MinorGC"
+    ],
+    [
+      825564.338,
+      0.602,
+      "MinorGC"
+    ],
+    [
+      825565.777,
+      0.541,
+      "MinorGC"
+    ],
+    [
+      825567.165,
+      0.987,
+      "MinorGC"
+    ],
+    [
+      825569.037,
+      8.946,
+      "MinorGC"
+    ],
+    [
+      825578.85,
+      0.498,
+      "MinorGC"
+    ],
+    [
+      825580.964,
+      0.683,
+      "MinorGC"
+    ],
+    [
+      825582.494,
+      0.771,
+      "MinorGC"
+    ],
+    [
+      825584.367,
+      0.633,
+      "MinorGC"
+    ],
+    [
+      825585.846,
+      2.256,
+      "MinorGC"
+    ]
+  ],
+  "longTasks": [
+    [
+      3452.20000000007,
+      168
+    ],
+    [
+      6267.100000000093,
+      176
+    ]
+  ]
+}

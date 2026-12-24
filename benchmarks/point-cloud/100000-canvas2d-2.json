@@ -1,0 +1,345 @@
+{
+  "summary": {
+    "count": 100000,
+    "renderer": "canvas2d",
+    "trial": 2,
+    "frames": 24,
+    "ms": 5001.51,
+    "fps": 4.8,
+    "p50": 220.81,
+    "p95": 228.37,
+    "p99": 229.37,
+    "low1": null,
+    "cpu": 104.37,
+    "rendererCPU": 103.17,
+    "gpuCPU": 1,
+    "mainCPU": 99.5,
+    "scriptMs": 4915.3,
+    "mainBusy": 99.99,
+    "heapMiB": 21.13,
+    "rssMiB": 1036.89,
+    "gc": 7,
+    "longTasks": 22
+  },
+  "a": {
+    "time": 711968.55041,
+    "processInfo": [
+      {
+        "type": "browser",
+        "id": 2924,
+        "cpuTime": 5.4
+      },
+      {
+        "type": "renderer",
+        "id": 4641,
+        "cpuTime": 0.01
+      },
+      {
+        "type": "renderer",
+        "id": 4644,
+        "cpuTime": 2.3
+      },
+      {
+        "type": "renderer",
+        "id": 4633,
+        "cpuTime": 0.06
+      },
+      {
+        "type": "GPU",
+        "id": 2960,
+        "cpuTime": 124.95
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 2961,
+        "cpuTime": 0.26
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 2965,
+        "cpuTime": 0.09
+      },
+      {
+        "type": "tracing.mojom.TracingService",
+        "id": 3151,
+        "cpuTime": 2.22
+      }
+    ],
+    "rssKiB": 1077608
+  },
+  "b": {
+    "time": 716970.061324,
+    "processInfo": [
+      {
+        "type": "browser",
+        "id": 2924,
+        "cpuTime": 5.41
+      },
+      {
+        "type": "renderer",
+        "id": 4641,
+        "cpuTime": 0.01
+      },
+      {
+        "type": "renderer",
+        "id": 4644,
+        "cpuTime": 7.46
+      },
+      {
+        "type": "renderer",
+        "id": 4633,
+        "cpuTime": 0.06
+      },
+      {
+        "type": "GPU",
+        "id": 2960,
+        "cpuTime": 125
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 2961,
+        "cpuTime": 0.26
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 2965,
+        "cpuTime": 0.09
+      },
+      {
+        "type": "tracing.mojom.TracingService",
+        "id": 3151,
+        "cpuTime": 2.22
+      }
+    ],
+    "rssKiB": 1061780
+  },
+  "m0": {
+    "Timestamp": 711.967495,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 2,
+    "Frames": 2,
+    "JSEventListeners": 29,
+    "LayoutObjects": 167,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 184,
+    "Resources": 0,
+    "ContextLifecycleStateObservers": 6,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 2,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 3,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 0,
+    "DevToolsCommandDuration": 0.000017,
+    "ScriptDuration": 1.485319,
+    "V8CompileDuration": 0,
+    "TaskDuration": 1.508503,
+    "TaskOtherDuration": 0.023167,
+    "ThreadTime": 1.499825,
+    "ProcessTime": 2.3,
+    "JSHeapUsedSize": 22166200,
+    "JSHeapTotalSize": 23683072,
+    "FirstMeaningfulPaint": 0,
+    "DomContentLoaded": 709.693315,
+    "NavigationStart": 709.651333
+  },
+  "m1": {
+    "Timestamp": 716.9708,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 2,
+    "Frames": 2,
+    "JSEventListeners": 29,
+    "LayoutObjects": 167,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 184,
+    "Resources": 0,
+    "ContextLifecycleStateObservers": 6,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 2,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 3,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 0,
+    "DevToolsCommandDuration": 0.000184,
+    "ScriptDuration": 6.40062,
+    "V8CompileDuration": 0,
+    "TaskDuration": 6.511217,
+    "TaskOtherDuration": 0.110413,
+    "ThreadTime": 6.478059,
+    "ProcessTime": 7.46,
+    "JSHeapUsedSize": 22158184,
+    "JSHeapTotalSize": 23420928,
+    "FirstMeaningfulPaint": 0,
+    "DomContentLoaded": 709.693315,
+    "NavigationStart": 709.651333
+  },
+  "frameTimesMs": [
+    712013.007,
+    712235.612,
+    712455.775,
+    712676.13,
+    712899.716,
+    713118.337,
+    713347.704,
+    713564.844,
+    713700.625,
+    713788.108,
+    714005.914,
+    714230.648,
+    714448.481,
+    714672.193,
+    714895.242,
+    715112.461,
+    715337.205,
+    715564.171,
+    715782.11,
+    716006.215,
+    716234.581,
+    716454.31,
+    716678.488,
+    716899.303
+  ],
+  "gc": [
+    [
+      712244.727,
+      1.167,
+      "MajorGC"
+    ],
+    [
+      713221.663,
+      0.992,
+      "MajorGC"
+    ],
+    [
+      714033.176,
+      1.068,
+      "MajorGC"
+    ],
+    [
+      714761.628,
+      1.125,
+      "MajorGC"
+    ],
+    [
+      715445.9,
+      1.156,
+      "MajorGC"
+    ],
+    [
+      716122.447,
+      3.892,
+      "MajorGC"
+    ],
+    [
+      716767.29,
+      1.095,
+      "MajorGC"
+    ]
+  ],
+  "longTasks": [
+    [
+      2360.29999999993,
+      222
+    ],
+    [
+      2582.9000000000233,
+      219
+    ],
+    [
+      2803.0999999999767,
+      220
+    ],
+    [
+      3029.6999999999534,
+      217
+    ],
+    [
+      3246.79999999993,
+      218
+    ],
+    [
+      3465.5,
+      229
+    ],
+    [
+      3695,
+      217
+    ],
+    [
+      3916.79999999993,
+      218
+    ],
+    [
+      4135.29999999993,
+      217
+    ],
+    [
+      4353.199999999953,
+      224
+    ],
+    [
+      4578,
+      217
+    ],
+    [
+      4798.5,
+      220
+    ],
+    [
+      5018.900000000023,
+      223
+    ],
+    [
+      5242.199999999953,
+      217
+    ],
+    [
+      5462.400000000023,
+      221
+    ],
+    [
+      5683.400000000023,
+      227
+    ],
+    [
+      5911.29999999993,
+      217
+    ],
+    [
+      6131.79999999993,
+      221
+    ],
+    [
+      6353.29999999993,
+      228
+    ],
+    [
+      6581.900000000023,
+      219
+    ],
+    [
+      6804,
+      221
+    ],
+    [
+      7025.599999999977,
+      220
+    ]
+  ]
+}

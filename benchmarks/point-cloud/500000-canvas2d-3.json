@@ -1,0 +1,233 @@
+{
+  "summary": {
+    "count": 500000,
+    "renderer": "canvas2d",
+    "trial": 3,
+    "frames": 4,
+    "ms": 5001.13,
+    "fps": 0.8,
+    "p50": 1106.27,
+    "p95": 1163.22,
+    "p99": 1163.22,
+    "low1": null,
+    "cpu": 105.18,
+    "rendererCPU": 104.38,
+    "gpuCPU": 0.6,
+    "mainCPU": 98.28,
+    "scriptMs": 4989.79,
+    "mainBusy": 100,
+    "heapMiB": 97.42,
+    "rssMiB": 1177.67,
+    "gc": 3,
+    "longTasks": 4
+  },
+  "a": {
+    "time": 831774.632856,
+    "processInfo": [
+      {
+        "type": "browser",
+        "id": 2924,
+        "cpuTime": 6.87
+      },
+      {
+        "type": "renderer",
+        "id": 5252,
+        "cpuTime": 0
+      },
+      {
+        "type": "renderer",
+        "id": 5254,
+        "cpuTime": 5.32
+      },
+      {
+        "type": "renderer",
+        "id": 5244,
+        "cpuTime": 0.06
+      },
+      {
+        "type": "GPU",
+        "id": 2960,
+        "cpuTime": 208.58
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 2961,
+        "cpuTime": 0.34
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 2965,
+        "cpuTime": 0.13
+      },
+      {
+        "type": "tracing.mojom.TracingService",
+        "id": 3151,
+        "cpuTime": 2.6
+      }
+    ],
+    "rssKiB": 1245832
+  },
+  "b": {
+    "time": 836775.762579,
+    "processInfo": [
+      {
+        "type": "browser",
+        "id": 2924,
+        "cpuTime": 6.88
+      },
+      {
+        "type": "renderer",
+        "id": 5252,
+        "cpuTime": 0
+      },
+      {
+        "type": "renderer",
+        "id": 5254,
+        "cpuTime": 10.54
+      },
+      {
+        "type": "renderer",
+        "id": 5244,
+        "cpuTime": 0.06
+      },
+      {
+        "type": "GPU",
+        "id": 2960,
+        "cpuTime": 208.61
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 2961,
+        "cpuTime": 0.34
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 2965,
+        "cpuTime": 0.13
+      },
+      {
+        "type": "tracing.mojom.TracingService",
+        "id": 3151,
+        "cpuTime": 2.6
+      }
+    ],
+    "rssKiB": 1205932
+  },
+  "m0": {
+    "Timestamp": 831.773656,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 2,
+    "Frames": 2,
+    "JSEventListeners": 29,
+    "LayoutObjects": 167,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 184,
+    "Resources": 0,
+    "ContextLifecycleStateObservers": 6,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 2,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 3,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 0,
+    "DevToolsCommandDuration": 0.000016,
+    "ScriptDuration": 1.503788,
+    "V8CompileDuration": 0,
+    "TaskDuration": 1.506806,
+    "TaskOtherDuration": 0.003002,
+    "ThreadTime": 1.505701,
+    "ProcessTime": 5.32,
+    "JSHeapUsedSize": 102163796,
+    "JSHeapTotalSize": 103956480,
+    "FirstMeaningfulPaint": 0,
+    "DomContentLoaded": 826.626951,
+    "NavigationStart": 826.579139
+  },
+  "m1": {
+    "Timestamp": 836.776217,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 2,
+    "Frames": 2,
+    "JSEventListeners": 29,
+    "LayoutObjects": 167,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 184,
+    "Resources": 0,
+    "ContextLifecycleStateObservers": 6,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 2,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 3,
+    "LayoutCount": 0,
+    "RecalcStyleCount": 0,
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 0,
+    "DevToolsCommandDuration": 0.000173,
+    "ScriptDuration": 6.493575,
+    "V8CompileDuration": 0,
+    "TaskDuration": 6.509219,
+    "TaskOtherDuration": 0.015471,
+    "ThreadTime": 6.422296,
+    "ProcessTime": 10.54,
+    "JSHeapUsedSize": 102155124,
+    "JSHeapTotalSize": 103170048,
+    "FirstMeaningfulPaint": 0,
+    "DomContentLoaded": 826.626951,
+    "NavigationStart": 826.579139
+  },
+  "frameTimesMs": [
+    832518.004,
+    833624.271,
+    834787.487,
+    835880.348
+  ],
+  "gc": [
+    [
+      832971.519,
+      1.82,
+      "MajorGC"
+    ],
+    [
+      834580.379,
+      14.91,
+      "MajorGC"
+    ],
+    [
+      836017.814,
+      10.396,
+      "MajorGC"
+    ]
+  ],
+  "longTasks": [
+    [
+      5937.300000000047,
+      1106
+    ],
+    [
+      7043.5,
+      1162
+    ],
+    [
+      8206.400000000023,
+      1092
+    ],
+    [
+      9302.300000000047,
+      1135
+    ]
+  ]
+}

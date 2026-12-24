@@ -1,0 +1,17 @@
+[
+  {
+    "renderer": "svg",
+    "lit": 48175,
+    "meanAbsoluteRGB": 0
+  },
+  {
+    "renderer": "canvas2d",
+    "lit": 45027,
+    "meanAbsoluteRGB": 4.23
+  },
+  {
+    "renderer": "webgl2",
+    "lit": 49169,
+    "meanAbsoluteRGB": 2.38
+  }
+]
