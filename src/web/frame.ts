@@ -34,6 +34,7 @@ import {
   FileText,
 } from 'lucide-preact'
 import type { Interaction, Tree, View } from '../core/index.js'
+import type { CloudHost } from '../components/cloud-canvas.js'
 import { PointCloud } from '../components/point-cloud.js'
 import { validateTree } from '../core/policy.js'
 declare const __FRAME_CSS__: string
@@ -119,7 +120,11 @@ function surfaceScheme(style: Record<string, unknown>) {
   return brightness < 80 ? 'dark' : brightness > 205 ? 'light' : undefined
 }
 
-function element(tree: Tree, dispatch: (e: Interaction) => void): ComponentChildren {
+function element(
+  tree: Tree,
+  dispatch: (e: Interaction) => void,
+  cloudHost?: CloudHost,
+): ComponentChildren {
   if (!tree || typeof tree === 'string') return tree
   if (Array.isArray(tree)) return tree.map((n) => element(n, dispatch))
   const { attrs, tag, events, key } = tree
@@ -133,7 +138,20 @@ function element(tree: Tree, dispatch: (e: Interaction) => void): ComponentChild
   }
   if (tag === 'ob-point-cloud') {
     const { points, colors, label, bg, spin, tilt, period, ratio, playing, zoom } = attrs
-    return h(PointCloud, { key, points, colors, label, bg, spin, tilt, period, ratio, playing, zoom })
+    return h(PointCloud, {
+      key,
+      cloudHost,
+      points,
+      colors,
+      label,
+      bg,
+      spin,
+      tilt,
+      period,
+      ratio,
+      playing,
+      zoom,
+    })
   }
   if (tag === 'img' && !attrs.src) return String(attrs.alt || '')
   const props: Record<string, unknown> = { key }
@@ -189,18 +207,51 @@ function element(tree: Tree, dispatch: (e: Interaction) => void): ComponentChild
       })
     }
   }
-  return h(tag, props, voids.has(tag) ? undefined : tree.children.map((n) => element(n, dispatch)))
+  if (voids.has(tag)) return h(tag, props)
+  // The PoC overlays at most one surface, only at the root or first in a simple Stack.
+  const stack =
+    tag === 'div' &&
+    attrs.className === 'ui-stack' &&
+    Object.keys(attrs.style ?? {}).every((k) => k === '--ui-gap')
+  return h(
+    tag,
+    props,
+    tree.children.map((n, index) => {
+      const firstCloud =
+        stack &&
+        index === 0 &&
+        n &&
+        typeof n === 'object' &&
+        !Array.isArray(n) &&
+        n.tag === 'ob-point-cloud'
+      return element(n, dispatch, firstCloud ? cloudHost : undefined)
+    }),
+  )
 }
+
+export type FrameOptions = Appearance & { pointCloudRenderer?: 'svg' | CloudHost['renderer'] }
 
 export function createFrame(
   container: HTMLElement,
   dispatch: (e: Interaction) => void,
-  options: Appearance = {},
+  options: FrameOptions = {},
   report?: (message: string) => void,
 ) {
   const doc = container.ownerDocument
   const frame = doc.createElement('iframe')
   const state = doc.createElement('div')
+  const renderer = options.pointCloudRenderer
+  let cloudHost: CloudHost | undefined
+  let wrapper: HTMLDivElement | undefined
+  if (renderer === 'webgl2' || renderer === 'canvas2d') {
+    wrapper = doc.createElement('div')
+    wrapper.style.cssText = 'position:relative;isolation:isolate;overflow:hidden;min-width:0'
+    const layer = doc.createElement('div')
+    layer.setAttribute('aria-hidden', 'true')
+    layer.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none'
+    wrapper.append(frame, layer)
+    cloudHost = { layer, renderer }
+  }
   const dark = matchMedia('(prefers-color-scheme: dark)'),
     reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const zh = () => options.locale?.toLowerCase().startsWith('zh')
@@ -270,7 +321,7 @@ export function createFrame(
     if (!root || !view) return
     try {
       if (view.error || !view.tree) throw Error('empty')
-      render(element(validateTree(view.tree), dispatch), root)
+      render(element(validateTree(view.tree), dispatch, cloudHost), root)
       if (view.warning) partial()
       else state.hidden = true
       motion()
@@ -306,7 +357,7 @@ export function createFrame(
   reduce.addEventListener('change', motion)
   doc.addEventListener('visibilitychange', motion)
   frame.srcdoc = markup
-  container.replaceChildren(frame, state)
+  container.replaceChildren(wrapper ?? frame, state)
   return {
     update(next: View) {
       if (next.pending) return
@@ -331,6 +382,7 @@ export function createFrame(
       reduce.removeEventListener('change', motion)
       doc.removeEventListener('visibilitychange', motion)
       if (root) render(null, root)
+      wrapper?.remove()
       frame.remove()
       state.remove()
     },

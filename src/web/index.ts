@@ -7,12 +7,12 @@ import {
   type Choices,
   type View,
 } from '../core/index.js'
-import { createFrame, type Appearance } from './frame.js'
+import { createFrame, type Appearance, type FrameOptions } from './frame.js'
 import { markdown } from './markdown.js'
 
 export { createFrame } from './frame.js'
 export type { Appearance, Palette } from './frame.js'
-export type Options = Appearance &
+export type Options = FrameOptions &
   Omit<SessionOptions, 'onUpdate'> & {
     onError?: (message: string, id: string) => void
     onWarning?: (message: string, id: string) => void

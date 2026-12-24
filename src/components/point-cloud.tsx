@@ -1,10 +1,12 @@
 /** @jsxImportSource preact */
+import { createSurface, type CloudHost } from './cloud-canvas.js'
 import * as React from 'preact/hooks'
 
 // The trusted renderer accepts data, never a shader, a drawing callback or a
 // resource URL. Y is up. Each sample has XYZ, palette position, relative radius
 // and an optional sinusoidal displacement (dx, dy, dz, phase in radians).
 type CloudProps = {
+  cloudHost?: CloudHost
   points?: unknown
   colors?: unknown
   label?: unknown
@@ -57,11 +59,12 @@ function ramps(input: unknown) {
       const first = (a >> shift) & 255
       return Math.round(first + (((b >> shift) & 255) - first) * (k % 1))
     })
-    return 'rgb(' + rgb.join(',') + ')'
+    return rgb
   })
 }
 
 export function PointCloud({
+  cloudHost,
   points,
   colors,
   label,
@@ -79,12 +82,13 @@ export function PointCloud({
   const width = aspect * 500,
     height = 500
   const palette = ramps(colors)
-  const settings = React.useRef({ points, colors, spin, tilt, playing, zoom, period })
+  const background = hex(bg) ? bg : '#080f20'
+  const settings = React.useRef({ points, palette, background, spin, tilt, playing, zoom, period })
   const redraw = React.useRef<() => void>(() => {})
   React.useLayoutEffect(() => {
-    settings.current = { points, colors, spin, tilt, playing, zoom, period }
+    settings.current = { points, palette, background, spin, tilt, playing, zoom, period }
     redraw.current()
-  }, [points, colors, spin, tilt, playing, zoom, period])
+  }, [points, colors, background, spin, tilt, playing, zoom, period])
   React.useLayoutEffect(() => {
     const el = ref.current!
     let next = samples(settings.current.points),
@@ -100,6 +104,17 @@ export function PointCloud({
     let drag: { id: number; x: number; y: number } | undefined
     let visible = true
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let upload = true
+    const surface =
+      cloudHost &&
+      createSurface(cloudHost, el, () => {
+        upload = true
+        updatePalette()
+        schedule()
+      })
+    const updatePalette = () =>
+      surface?.setPalette(settings.current.palette, settings.current.background)
+    updatePalette()
     const paint = (now: number) => {
       frame = 0
       if (!visible || document.hidden) {
@@ -116,6 +131,7 @@ export function PointCloud({
       previous = now
       const t = animate && since ? Math.min(1, Math.max(0, (now - since) / 1050)) : 1
       if (since) {
+        upload = true
         const fraction = t * t * (3 - 2 * t)
         for (let j = 0; j < next.length; j++)
           displayed[j] = start[j]! + (next[j]! - start[j]!) * fraction
@@ -127,6 +143,16 @@ export function PointCloud({
         s = Math.sin(yaw),
         ct = Math.cos(angle),
         st = Math.sin(angle)
+      const gpu = surface?.gpu
+      const dots = surface?.dots
+      if (gpu) {
+        if (upload) gpu.upload(displayed)
+        upload = false
+        gpu.draw(displayed.length / stride, c, s, ct, st, width / height, (2 * factor) / height, phase)
+        if (speed || period || since) schedule()
+        return
+      }
+      dots?.clear(width)
       const batches = Array<string>(paths.length).fill('')
       for (let i = 0; i < displayed.length; i += stride) {
         const q = Math.sin(phase + displayed[i + 8]!)
@@ -142,9 +168,13 @@ export function PointCloud({
         if (!r || u < 0 || u > width || v < 0 || v > height) continue
         const bin = r < 0.87 ? 0 : r < 1.45 ? 1 : 2
         const color = Math.round(displayed[i + 3]! * (shades - 1))
+        if (dots) {
+          dots.dot(u, v, bin, color)
+          continue
+        }
         batches[bin * shades + color] += 'M' + Math.round(u * 2) + ' ' + Math.round(v * 2) + 'h.05'
       }
-      for (const [i, path] of paths.entries()) path.setAttribute('d', batches[i]!)
+      if (!dots) for (const [i, path] of paths.entries()) path.setAttribute('d', batches[i]!)
       if (speed || period || since) schedule()
     }
     const schedule = () => {
@@ -152,6 +182,7 @@ export function PointCloud({
     }
     redraw.current = () => {
       const cfg = settings.current
+      updatePalette()
       const data = samples(cfg.points)
       if (data.length !== next.length || data.some((n, i) => n !== next[i])) {
         start = data.length === displayed.length ? displayed.slice() : data
@@ -205,12 +236,13 @@ export function PointCloud({
     reduced.addEventListener('change', schedule, options)
     document.addEventListener('visibilitychange', schedule, options)
     return () => {
+      surface?.dispose()
       events.abort()
       redraw.current = () => {}
       cancelAnimationFrame(frame)
       observer.disconnect()
     }
-  }, [width])
+  }, [width, cloudHost])
   return (
     <svg
       role="img"
@@ -220,13 +252,13 @@ export function PointCloud({
       className="ui-cloud"
       width="100%"
       viewBox={'0 0 ' + width + ' ' + height}
-      style={{ display: 'block', height: 'auto', backgroundColor: hex(bg) ? bg : '#080f20' }}
+      style={{ display: 'block', height: 'auto', backgroundColor: background }}
     >
       <g id={id} stroke-linecap="round" fill="none" transform="scale(.5)">
         {Array.from({ length: sizes }, (_, i) => (
           <g key={i} stroke-width={[2.2, 3.8, 6.4][i]} opacity={[0.48, 0.78, 1][i]}>
             {palette.map((color, k) => (
-              <path key={k} stroke={color} />
+              <path key={k} stroke={'rgb(' + color.join(',') + ')'} />
             ))}
           </g>
         ))}
